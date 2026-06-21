@@ -12,8 +12,7 @@ import Profile from '../components/Profile';
 import ProfileFavorites from '../components/ProfileFavorites';
 import Register from '../components/Register';
 import Settings from '../components/Settings';
-import { store } from '../store';
-import { push } from 'react-router-redux';
+import { history } from '../store';
 
 const mapStateToProps = state => {
   return {
@@ -33,8 +32,7 @@ const mapDispatchToProps = dispatch => ({
 class App extends React.Component {
   componentWillReceiveProps(nextProps) {
     if (nextProps.redirectTo) {
-      // this.context.router.replace(nextProps.redirectTo);
-      store.dispatch(push(nextProps.redirectTo));
+      history.push(nextProps.redirectTo);
       this.props.onRedirect();
     }
   }

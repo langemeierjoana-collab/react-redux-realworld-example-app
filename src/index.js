@@ -1,20 +1,20 @@
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import React from 'react';
-import { store, history} from './store';
+import { store, history } from './store';
 
-import { Route, Switch } from 'react-router-dom';
-import { ConnectedRouter } from 'react-router-redux';
+import { Route, Switch, Router } from 'react-router-dom';
 
 import App from './components/App';
 
-ReactDOM.render((
+const root = createRoot(document.getElementById('root'));
+
+root.render(
   <Provider store={store}>
-    <ConnectedRouter history={history}>
+    <Router history={history}>
       <Switch>
         <Route path="/" component={App} />
       </Switch>
-    </ConnectedRouter>
+    </Router>
   </Provider>
-
-), document.getElementById('root'));
+);
